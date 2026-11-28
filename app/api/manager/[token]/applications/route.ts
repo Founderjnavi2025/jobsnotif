@@ -76,27 +76,14 @@ export async function GET(
       );
     }
 
-    const results = await Promise.all(
-      (applications || []).map(async (application) => {
-        let cvUrl: string | null = null;
+    const results = (applications || []).map((application) => {
+      const { cv_path, ...safeApplication } = application;
 
-        if (application.cv_path) {
-          const { data: signed, error: signedError } =
-            await supabaseAdmin.storage
-              .from("job-cvs")
-              .createSignedUrl(application.cv_path, 300);
-
-          if (!signedError) {
-            cvUrl = signed.signedUrl;
-          }
-        }
-
-        return {
-          ...application,
-          cv_url: cvUrl,
-        };
-      }),
-    );
+      return {
+        ...safeApplication,
+        cv_url: cv_path ? "available" : null,
+      };
+    });
 
     return NextResponse.json({
       success: true,

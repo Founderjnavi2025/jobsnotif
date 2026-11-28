@@ -103,6 +103,48 @@ function ManagerTokenPageContent() {
     };
   }, [token, router]);
 
+  async function openCandidateCV(applicationId: string) {
+    const tab = window.open("about:blank", "_blank");
+
+    if (!tab) {
+      alert("Izinkan pop-up untuk membuka PDF.");
+      return;
+    }
+
+    try {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error || !data.session) {
+        throw new Error("Session expired. Please login again.");
+      }
+
+      const response = await fetch(
+        `/api/manager/${encodeURIComponent(token)}/applications/${encodeURIComponent(applicationId)}/cv`,
+        {
+          headers: {
+            Authorization: `Bearer ${data.session.access_token}`,
+          },
+          cache: "no-store",
+        },
+      );
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(result.error || "Failed to open CV.");
+      }
+
+      const blob = await response.blob();
+      const pdfUrl = URL.createObjectURL(blob);
+
+      tab.location.href = pdfUrl;
+
+      window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 60000);
+    } catch (error) {
+      tab.close();
+      alert(error instanceof Error ? error.message : "Failed to open CV.");
+    }
+  }
+
   useEffect(() => {
     if (!job) return;
 
@@ -509,13 +551,12 @@ function ManagerTokenPageContent() {
                         </td>
                         <td>
                           {application.cv_url ? (
-                            <a
-                              href={application.cv_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                            <button
+                              type="button"
+                              onClick={() => openCandidateCV(application.id)}
                             >
                               📄 PDF
-                            </a>
+                            </button>
                           ) : (
                             "—"
                           )}

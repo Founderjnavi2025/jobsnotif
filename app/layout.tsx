@@ -12,14 +12,36 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "JobsNotif | AI Job Alerts",
-  description: "AI Job Alerts",
+  metadataBase: new URL("https://jobs-notif.vercel.app"),
+  title: {
+    default: "JobsNotif | Info Karier & Notifikasi Lowongan Kerja",
+    template: "%s | JobsNotif",
+  },
+  description:
+    "Temukan informasi profesi dan dapatkan notifikasi peluang kerja sesuai minat melalui Telegram bersama JobsNotif.",
+  applicationName: "JobsNotif",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  openGraph: {
+    type: "website",
+    url: "https://jobs-notif.vercel.app",
+    siteName: "JobsNotif",
+    title: "JobsNotif | Info Karier & Notifikasi Lowongan Kerja",
+    description:
+      "Temukan informasi profesi dan dapatkan notifikasi peluang kerja sesuai minat melalui Telegram bersama JobsNotif.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

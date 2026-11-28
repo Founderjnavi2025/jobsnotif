@@ -306,7 +306,12 @@ function JobDetailContent() {
             onInput={(e) => setFormValid(e.currentTarget.checkValidity())}
           >
             <div className="job-application-fields">
-              <label>
+              <div className="job-form-group">
+                <div className="job-form-group-heading">
+                  <span>01</span>
+                  <div><strong>Invitation Access</strong><small>Masukkan kode undangan dari perusahaan</small></div>
+                </div>
+              <label className="job-form-hashkey">
                 HashKey Undangan *
                 <input
                   type="text"
@@ -332,7 +337,13 @@ function JobDetailContent() {
                   {hashKeyMessage || "HashKey akan diperiksa otomatis."}
                 </small>
               </label>
+              </div>
 
+              <div className="job-form-group">
+                <div className="job-form-group-heading">
+                  <span>02</span>
+                  <div><strong>Personal Information</strong><small>Informasi dasar untuk menghubungi Anda</small></div>
+                </div>
               <label>
                 Nama Lengkap *
                 <input
@@ -376,7 +387,13 @@ function JobDetailContent() {
                   required
                 />
               </label>
+              </div>
 
+              <div className="job-form-group">
+                <div className="job-form-group-heading">
+                  <span>03</span>
+                  <div><strong>Professional Profile</strong><small>Ceritakan minat dan kemampuan Anda</small></div>
+                </div>
               <label>
                 Minat Pekerjaan *
                 <input
@@ -411,8 +428,14 @@ function JobDetailContent() {
                   required
                 />
               </label>
+              </div>
             </div>
 
+            <div className="job-form-group job-form-cv-group">
+              <div className="job-form-group-heading">
+                <span>04</span>
+                <div><strong>CV Document</strong><small>Unggah CV untuk melengkapi lamaran</small></div>
+              </div>
             <label className="job-upload-box">
               <span className="job-upload-icon">↑</span>
               <strong>Upload Your CV</strong>
@@ -432,6 +455,7 @@ function JobDetailContent() {
                 </span>
               )}
             </label>
+            </div>
 
             {error && <p className="job-detail-error">{error}</p>}
 

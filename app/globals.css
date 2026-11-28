@@ -5042,3 +5042,202 @@ button { font: inherit; cursor: pointer; }
   .jobs-title { font-size: 38px; }
   .jobs-search button { padding: 10px 12px; font-size: 11px; }
 }
+
+/* JobsNotif application form redesign */
+.job-apply-section {
+  padding: clamp(20px, 4vw, 36px);
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 20px;
+}
+
+.job-apply-section h2 {
+  color: #14213d;
+  font-size: clamp(25px, 4vw, 32px);
+  letter-spacing: -0.8px;
+}
+
+.job-apply-section > p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.job-application-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.job-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 21px;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.job-form-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.job-form-group-heading > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.job-form-group-heading div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.job-form-group-heading strong {
+  color: #17243b;
+  font-size: 15px;
+}
+
+.job-form-group-heading small {
+  color: #718096;
+  font-size: 12px;
+}
+
+.job-application-fields label:not(.job-upload-box) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.job-application-fields input:not([type="file"]),
+.job-application-fields select,
+.job-application-fields textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  outline: none;
+  background: #f9fbfd;
+  color: #17243b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.job-application-fields input:focus,
+.job-application-fields select:focus,
+.job-application-fields textarea:focus {
+  border-color: #3b82f6;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+}
+
+.job-application-fields textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.job-form-hashkey {
+  padding: 15px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.job-form-hashkey input {
+  background: #fff !important;
+  border-color: #bfdbfe !important;
+}
+
+.job-form-cv-group {
+  margin-top: 22px;
+}
+
+.job-upload-box {
+  min-height: 175px;
+  justify-content: center;
+  margin: 0;
+  padding: 25px 16px;
+  border: 2px dashed #b8c9df;
+  border-radius: 14px;
+  background: #f8fbff;
+  transition: background .2s, border-color .2s;
+}
+
+.job-upload-box:active {
+  background: #eff6ff;
+  border-color: #3b82f6;
+}
+
+.job-upload-box strong {
+  color: #17243b;
+  font-size: 15px;
+}
+
+.job-upload-box > span {
+  line-height: 1.6;
+}
+
+.job-upload-box input {
+  max-width: 100%;
+}
+
+.job-detail-submit {
+  min-height: 52px;
+  margin-top: 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: opacity .2s, transform .2s;
+}
+
+.job-detail-submit:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+@media (max-width: 600px) {
+  .job-apply-section {
+    padding: 19px 14px;
+    border-radius: 15px;
+  }
+
+  .job-form-group {
+    gap: 15px;
+    padding: 16px 13px;
+    border-radius: 13px;
+  }
+
+  .job-form-group-heading strong {
+    font-size: 14px;
+  }
+
+  .job-form-group-heading small {
+    font-size: 11px;
+  }
+
+  .job-application-fields {
+    gap: 15px;
+  }
+
+  .job-upload-box {
+    min-height: 155px;
+  }
+}

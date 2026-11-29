@@ -35,6 +35,21 @@ export const metadata: Metadata = {
     title: "JobsNotif | Info Karier & Notifikasi Lowongan Kerja",
     description:
       "Temukan informasi profesi dan dapatkan notifikasi peluang kerja sesuai minat melalui Telegram bersama JobsNotif.",
+    images: [
+      {
+        url: "https://jobs-notif.vercel.app/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "JobsNotif - Notifikasi Peluang Kerja dan Jasa",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "JobsNotif | Info Karier & Notifikasi Lowongan Kerja",
+    description:
+      "Temukan informasi profesi dan dapatkan notifikasi peluang kerja melalui JobsNotif.",
+    images: ["https://jobs-notif.vercel.app/og-image.jpg"],
   },
 };
 

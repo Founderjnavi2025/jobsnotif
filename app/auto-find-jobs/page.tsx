@@ -7,37 +7,37 @@ import { useRouter } from "next/navigation";
 const interestGroups = [
   {
     id: "technology",
-    label: "Technology & IT",
+    label: "Teknologi & IT",
     options: ["Software Developer", "Frontend Developer", "Backend Developer", "Full Stack Developer", "Mobile Developer", "UI/UX Designer", "Data Analyst", "AI Engineer", "Cyber Security", "IT Support"]
   },
   {
     id: "business",
-    label: "Business & Management",
-    options: ["Business Development", "Project Manager", "Product Manager", "Business Analyst", "Operations Manager", "Admin", "Secretary"]
+    label: "Bisnis & Manajemen",
+    options: ["Business Development", "Project Manager", "Product Manager", "Business Analyst", "Operations Manager", "Admin", "Sekretaris"]
   },
   {
     id: "marketing",
-    label: "Marketing & Creative",
+    label: "Marketing & Kreatif",
     options: ["Digital Marketing", "Social Media Specialist", "SEO Specialist", "Graphic Designer", "Content Creator", "Video Editor", "Copywriter"]
   },
   {
     id: "finance",
-    label: "Finance & Accounting",
+    label: "Keuangan & Akuntansi",
     options: ["Accountant", "Finance Staff", "Tax Specialist", "Auditor", "Financial Analyst"]
   },
   {
     id: "sales",
-    label: "Sales & Customer Service",
+    label: "Penjualan & Layanan Pelanggan",
     options: ["Sales Executive", "Sales Manager", "Customer Service", "Call Center", "Account Executive"]
   },
   {
     id: "engineering",
-    label: "Engineering & Manufacturing",
+    label: "Teknik & Manufaktur",
     options: ["Mechanical Engineer", "Electrical Engineer", "Quality Control", "Production Staff", "Machine Operator", "Technician"]
   },
   {
     id: "general",
-    label: "General & Other",
+    label: "Umum & Lainnya",
     options: ["Human Resources", "Recruitment", "Warehouse Staff", "Logistics", "Driver", "Security", "Internship"]
   }
 ];
@@ -49,7 +49,7 @@ export default function AutoFindJobsPage() {
   const [fullName, setFullName] = useState("");
   const [saving, setSaving] = useState(false);
   const [token, setToken] = useState("");
-  const [mode, setMode] = useState<"daftar" | "hapus">("daftar");
+  const [showForm, setShowForm] = useState(false);
   const [status, setStatus] = useState("");
 
   const filteredGroups = useMemo(() => {
@@ -83,11 +83,6 @@ export default function AutoFindJobsPage() {
     e.preventDefault();
 
     if (saving) return;
-
-    if (mode === "hapus") {
-      setStatus("Fitur unsubscribe belum tersedia. Akun notifikasi belum diubah.");
-      return;
-    }
 
     if (fullName.trim().length < 2) {
       setStatus("Masukkan nama lengkap terlebih dahulu.");
@@ -136,11 +131,11 @@ export default function AutoFindJobsPage() {
       <header className="afj-header">
         <Link href="/" className="afj-logo">
           jobs<strong>notif</strong>
-          <span>AI Job Alerts</span>
+          <span>Notifikasi Lowongan AI</span>
         </Link>
 
         <div className="afj-header-label">
-          CANDIDATE PORTAL
+          PORTAL KANDIDAT
         </div>
       </header>
 
@@ -148,47 +143,47 @@ export default function AutoFindJobsPage() {
         <div className="afj-hero-content">
           <span className="afj-eyebrow">
             <span className="afj-live-dot" />
-            JOB ALERTS FOR EVERY OPPORTUNITY
+            NOTIFIKASI LOWONGAN UNTUK SETIAP PELUANG
           </span>
 
           <h1>
-            Your next opportunity,
-            <span> delivered directly to you.</span>
+            Peluang berikutmu,
+            <span> dikirim langsung kepadamu.</span>
           </h1>
 
           <p>
-            Choose the jobs you are interested in. JobsNotif helps
-            you discover opportunities and receive job alerts
-            through Telegram.
+            Pilih pekerjaan yang kamu minati. JobsNotif membantu
+            kamu menemukan peluang dan menerima notifikasi
+            lowongan melalui Telegram.
           </p>
 
           <div className="afj-hero-points">
-            <span>✓ Personalized job alerts</span>
-            <span>✓ Choose your interests</span>
-            <span>✓ Simple Telegram notifications</span>
+            <span>✓ Notifikasi lowongan yang dipersonalisasi</span>
+            <span>✓ Pilih minatmu sendiri</span>
+            <span>✓ Notifikasi Telegram yang sederhana</span>
           </div>
         </div>
 
         <div className="afj-token-card">
           <div className="afj-token-icon">🎫</div>
           <div>
-            <span className="afj-token-label">HAVE A JOB TOKEN?</span>
-            <h2>Already received a job token?</h2>
-            <p>Enter the token provided by the recruiter to view your job details.</p>
+            <span className="afj-token-label">PUNYA TOKEN LOWONGAN?</span>
+            <h2>Sudah menerima token lowongan?</h2>
+            <p>Masukkan token yang diberikan perekrut untuk melihat detail lowonganmu.</p>
           </div>
 
           <form onSubmit={handleToken} className="afj-token-form">
             <input
               value={token}
               onChange={e => setToken(e.target.value)}
-              placeholder="Example: JN-8K2J9"
+              placeholder="Contoh: JN-8K2J9"
               required
             />
-            <button type="submit">Search <span>→</span></button>
+            <button type="submit">Cari <span>→</span></button>
           </form>
 
           <div className="afj-token-note">
-            <span>🔒</span> Use the token provided by the company.
+            <span>🔒</span> Gunakan token yang diberikan oleh perusahaan.
           </div>
         </div>
       </section>
@@ -196,25 +191,64 @@ export default function AutoFindJobsPage() {
       <section className="afj-workspace">
         <div className="afj-section-heading">
           <div>
-            <span className="afj-section-kicker">PERSONALIZE YOUR EXPERIENCE</span>
-            <h2>Find jobs that match your interests.</h2>
-            <p>Register your name and select the job categories you want to follow.</p>
+            <span className="afj-section-kicker">PANDUAN PENGGUNAAN</span>
+            <h2>Mulai menggunakan JobsNotif.</h2>
+            <p>Ikuti langkah sederhana berikut untuk menemukan peluang kerja.</p>
           </div>
-          <div className="afj-free-label">FREE FOR CANDIDATES</div>
+          <div className="afj-free-label">GRATIS UNTUK KANDIDAT</div>
         </div>
 
+        <div className="afj-guide-grid">
+          <article className="afj-guide-card">
+            <span className="afj-guide-number">01</span>
+            <div className="afj-guide-icon">🎯</div>
+            <h3>Pilih minat pekerjaan</h3>
+            <p>Tentukan posisi atau bidang pekerjaan yang ingin kamu ikuti.</p>
+          </article>
+
+          <article className="afj-guide-card">
+            <span className="afj-guide-number">02</span>
+            <div className="afj-guide-icon">✈️</div>
+            <h3>Hubungkan Telegram</h3>
+            <p>Aktifkan bot JobsNotif agar dapat menerima notifikasi peluang.</p>
+          </article>
+
+          <article className="afj-guide-card">
+            <span className="afj-guide-number">03</span>
+            <div className="afj-guide-icon">🔔</div>
+            <h3>Tunggu informasi peluang</h3>
+            <p>Notifikasi dikirim berdasarkan minat pekerjaan yang kamu daftarkan.</p>
+          </article>
+        </div>
+
+        <div className="afj-guide-action">
+          <div>
+            <strong>Siap menerima informasi lowongan?</strong>
+            <p>Pendaftaran kandidat gratis. Siapkan nama dan pilihan pekerjaanmu.</p>
+          </div>
+          <button
+            type="button"
+            className="afj-guide-button"
+            onClick={() => setShowForm(current => !current)}
+          >
+            {showForm ? "Tutup Formulir" : "Daftar Notifikasi"}
+            <span>{showForm ? "↑" : "→"}</span>
+          </button>
+        </div>
+
+        {showForm && (
         <div className="afj-form-card">
           <div className="afj-form-top">
             <div>
-              <span className="afj-step">01 — YOUR PROFILE</span>
-                <h3>Register for job alerts</h3>
-                <p>Enter your name and preferences. Connect Telegram in the next step.</p>
+              <span className="afj-step">01 — PROFILMU</span>
+                <h3>Daftar untuk notifikasi lowongan</h3>
+                <p>Masukkan namamu dan preferensi. Hubungkan Telegram di langkah berikutnya.</p>
             </div>
             <div className="afj-telegram-icon">✈</div>
           </div>
 
           <form onSubmit={handleSubscribe}>
-            <label className="afj-label" htmlFor="fullName">Full Name</label>
+            <label className="afj-label" htmlFor="fullName">Nama Lengkap</label>
               <input
                 id="fullName"
                 name="fullName"
@@ -222,35 +256,35 @@ export default function AutoFindJobsPage() {
                 className="afj-input"
                 value={fullName}
                 onChange={e => setFullName(e.target.value)}
-                placeholder="Your full name"
+                placeholder="Nama lengkapmu"
                 minLength={2}
                 maxLength={100}
                 autoComplete="name"
                 required
               />
-              <p className="afj-help">Your Telegram account will be connected securely after registration.</p>
+              <p className="afj-help">Akun Telegrammu akan terhubung secara aman setelah pendaftaran.</p>
 
               <label className="afj-label afj-whatsapp-label" htmlFor="whatsapp">
-              WhatsApp Number <span>(Optional)</span>
+              Nomor WhatsApp <span>(Opsional)</span>
             </label>
             <input
               id="whatsapp"
               name="whatsapp"
               type="tel"
               className="afj-input"
-              placeholder="Example: +62 812..."
+              placeholder="Contoh: +62 812..."
             />
-            <p className="afj-help">Optional. Add your WhatsApp number if you want to provide an additional contact channel.</p>
+            <p className="afj-help">Opsional. Tambahkan nomor WhatsApp jika kamu ingin menyediakan saluran kontak tambahan.</p>
 
             <div className="afj-divider" />
 
             <div className="afj-interest-heading">
               <div>
-                <span className="afj-step">02 — JOB PREFERENCES</span>
-                <h3>What kind of job are you looking for?</h3>
-                <p>Select one or more positions that interest you.</p>
+                <span className="afj-step">02 — PREFERENSI PEKERJAAN</span>
+                <h3>Pekerjaan seperti apa yang kamu cari?</h3>
+                <p>Pilih satu atau lebih posisi yang kamu minati.</p>
               </div>
-              <span className="afj-selected-count">{selected.length} selected</span>
+              <span className="afj-selected-count">{selected.length} dipilih</span>
             </div>
 
             <div className="afj-search-wrap">
@@ -259,7 +293,7 @@ export default function AutoFindJobsPage() {
                 type="search"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="Search job title, skill, or category..."
+                placeholder="Cari judul pekerjaan, keahlian, atau kategori..."
               />
             </div>
 
@@ -298,7 +332,7 @@ export default function AutoFindJobsPage() {
 
               {filteredGroups.length === 0 && (
                 <div className="afj-empty">
-                  No matching job interests found.
+                  Tidak ada minat pekerjaan yang cocok.
                 </div>
               )}
             </div>
@@ -306,9 +340,9 @@ export default function AutoFindJobsPage() {
             {selected.length > 0 && (
               <div className="afj-selected-box">
                 <div className="afj-selected-top">
-                  <strong>YOUR SELECTED INTERESTS</strong>
+                  <strong>MINAT YANG KAMU PILIH</strong>
                   <button type="button" onClick={() => setSelected([])}>
-                    Clear all
+                    Hapus semua
                   </button>
                 </div>
                 <div className="afj-chips">
@@ -326,51 +360,28 @@ export default function AutoFindJobsPage() {
 
             <div className="afj-divider" />
 
-            <div className="afj-subscription">
-              <div>
-                <span className="afj-step">03 — NOTIFICATION SETTINGS</span>
-                <h3>Manage your notifications</h3>
-              </div>
-
-              <div className="afj-mode-switch">
-                <button
-                  type="button"
-                  className={mode === "daftar" ? "active" : ""}
-                  onClick={() => { setMode("daftar"); setStatus(""); }}
-                >
-                  Subscribe
-                </button>
-                <button
-                  type="button"
-                  className={mode === "hapus" ? "active danger" : ""}
-                  onClick={() => { setMode("hapus"); setStatus(""); }}
-                >
-                  Unsubscribe
-                </button>
-              </div>
-            </div>
-
             {status && <div className="afj-status">{status}</div>}
 
             <button
               type="submit"
               className="afj-submit"
-              disabled={saving || (mode === "daftar" && selected.length === 0)}
+              disabled={saving || selected.length === 0}
             >
-              {saving ? "Registering..." : mode === "daftar" ? "Continue to Telegram" : "Stop My Notifications"}
+              {saving ? "Mendaftar..." : "Lanjut ke Telegram"}
               <span>→</span>
             </button>
 
             <p className="afj-privacy">
-              Your information is used only to manage your job notification preferences.
+              Informasimu hanya digunakan untuk mengelola preferensi notifikasi lowonganmu.
             </p>
           </form>
         </div>
+        )}
       </section>
 
       <footer className="afj-footer">
         <Link href="/">jobs<strong>notif</strong></Link>
-        <span>AI Job Alerts · © 2026 JobsNotif</span>
+        <span>Notifikasi Lowongan AI · © 2026 JobsNotif</span>
       </footer>
     </main>
   );

@@ -1,0 +1,1373 @@
+
+{
+  "metadata": {
+    "engine": "JobsNotif Knowledge Engine",
+    "database_name": "Service Knowledge Database",
+    "version": "1.5.0",
+    "status": "pilot_final",
+    "language": "id-ID",
+    "currency": "IDR",
+    "timezone": "Asia/Jakarta",
+    "purpose": "Membantu pelanggan menjelaskan kebutuhan jasa dengan bahasa sederhana dan memberikan informasi terstruktur kepada penyedia jasa agar dapat memutuskan apakah ingin menghubungi pelanggan.",
+    "principles": [
+      "Pelanggan tidak wajib memahami istilah teknis.",
+      "Pertanyaan ditampilkan bertahap berdasarkan jenis pekerjaan.",
+      "Pertanyaan yang tidak relevan tidak ditampilkan.",
+      "Data yang belum diketahui tidak boleh dianggap sebagai data kosong yang sudah tervalidasi.",
+      "Estimasi bukan penawaran harga final.",
+      "Teknisi berhak menerima atau menolak undangan.",
+      "Penerimaan undangan bukan kesepakatan kontrak.",
+      "Informasi pribadi hanya dibagikan dengan persetujuan yang diperlukan.",
+      "JobsNotif merupakan platform distribusi peluang, bukan pelaksana pekerjaan."
+    ]
+  },
+  "global_rules": {
+    "service_model": "opportunity_distribution",
+    "booking_enabled": false,
+    "payment_processing_enabled": false,
+    "work_guarantee": false,
+    "price_guarantee": false,
+    "quality_guarantee": false,
+    "customer_account_required": false,
+    "technician_must_confirm_scope_directly": true,
+    "scope_change_requires_customer_approval": true,
+    "technician_can_decline": true,
+    "multiple_technicians_can_express_interest": true,
+    "customer_selects_technician": true,
+    "privacy": {
+      "before_contact_consent": [
+        "jenis_pekerjaan",
+        "kategori_layanan",
+        "area_umum",
+        "tingkat_urgensi",
+        "ukuran_jika_tersedia",
+        "status_survei",
+        "jadwal",
+        "akses_lokasi",
+        "informasi_keselamatan",
+        "foto_yang_diizinkan"
+      ],
+      "restricted_before_consent": [
+        "nama_lengkap",
+        "nomor_whatsapp",
+        "alamat_lengkap",
+        "koordinat_presisi",
+        "identitas_pribadi_lainnya"
+      ],
+      "release_requirements": [
+        "teknisi_terpilih",
+        "teknisi_menyatakan_tertarik",
+        "pelanggan_menyetujui_pembagian_kontak",
+        "persetujuan_masih_berlaku"
+      ],
+      "consent_states": [
+        "belum_diminta",
+        "menunggu_persetujuan",
+        "disetujui",
+        "ditolak",
+        "kedaluwarsa",
+        "dicabut"
+      ],
+      "backend_enforcement_required": true,
+      "frontend_visibility_is_not_security": true
+    },
+    "photo_policy": {
+      "strip_exif_metadata": true,
+      "strip_gps_metadata": true,
+      "show_privacy_notice_before_upload": true,
+      "customer_guidance": [
+        "Hindari memperlihatkan wajah orang lain.",
+        "Hindari memperlihatkan nomor rumah atau dokumen pribadi.",
+        "Hindari memperlihatkan pelat kendaraan.",
+        "Ambil foto yang fokus pada bagian pekerjaan.",
+        "Jangan mengunggah foto yang bukan hak Anda untuk dibagikan."
+      ],
+      "share_only_for_relevant_service_request": true,
+      "backend_processing_required": true
+    },
+    "scope_change": {
+      "requires_customer_approval": true,
+      "requires_price_confirmation": true,
+      "requires_schedule_confirmation": true,
+      "unapproved_extra_work_is_not_automatically_authorized": true
+    },
+    "safety": {
+      "dangerous_conditions_must_be_disclosed": true,
+      "technician_may_decline_unsafe_work": true,
+      "unstable_structures_require_inspection": true,
+      "emergency_requests_do_not_guarantee_same_day_service": true,
+      "jobsnotif_does_not_provide_emergency_response": true
+    }
+  },
+  "condition_operators": {
+    "equals": "Nilai harus sama dengan nilai yang ditentukan.",
+    "not_equals": "Nilai tidak boleh sama dengan nilai yang ditentukan.",
+    "in": "Nilai harus termasuk dalam daftar.",
+    "not_in": "Nilai tidak boleh termasuk dalam daftar.",
+    "is_empty": "Nilai belum diisi.",
+    "is_not_empty": "Nilai sudah diisi.",
+    "is_true": "Nilai boolean true.",
+    "is_false": "Nilai boolean false."
+  },
+  "categories": [
+    {
+      "id": "las",
+      "name": "Pekerjaan Las dan Besi",
+      "synonyms": [
+        "tukang las",
+        "bengkel las",
+        "tukang pagar",
+        "tukang pager",
+        "buat pagar",
+        "perbaiki pagar",
+        "pagar besi",
+        "kanopi besi",
+        "teralis"
+      ],
+      "services": [
+        {
+          "id": "las-001",
+          "name": "Pembuatan dan Perbaikan Pagar Besi",
+          "description": "Layanan pembuatan pagar baru, perbaikan pagar rusak, modifikasi pagar, serta pembongkaran dan penggantian pagar besi.",
+          "matching_keywords": [
+            "pagar",
+            "pagar besi",
+            "pagar rumah",
+            "pagar halaman",
+            "pagar geser",
+            "pagar lipat",
+            "pagar dorong",
+            "pagar rusak",
+            "engsel pagar",
+            "rel pagar",
+            "teralis pagar"
+          ],
+          "base_questions": [
+            {
+              "id": "jenis_pekerjaan",
+              "label": "Apa yang ingin dikerjakan?",
+              "type": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "buat_baru",
+                  "label": "Membuat pagar baru"
+                },
+                {
+                  "value": "perbaikan",
+                  "label": "Memperbaiki pagar yang rusak"
+                },
+                {
+                  "value": "modifikasi",
+                  "label": "Mengubah atau menambah bagian pagar"
+                },
+                {
+                  "value": "bongkar_ganti",
+                  "label": "Membongkar dan mengganti pagar lama"
+                }
+              ]
+            },
+            {
+              "id": "urgensi",
+              "label": "Kapan pekerjaan ini dibutuhkan?",
+              "type": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "santai",
+                  "label": "Tidak terburu-buru"
+                },
+                {
+                  "value": "secepatnya",
+                  "label": "Ingin segera dikerjakan"
+                },
+                {
+                  "value": "darurat",
+                  "label": "Ada kondisi berbahaya atau mendesak"
+                }
+              ],
+              "note": "Pilihan darurat tidak menjamin teknisi tersedia pada hari yang sama."
+            },
+            {
+              "id": "lokasi",
+              "label": "Di mana lokasi pekerjaan?",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "id": "provinsi",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "id": "kota_kabupaten",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "id": "kecamatan",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "alamat_lengkap",
+                  "type": "text",
+                  "required": true,
+                  "visibility": "restricted_until_consent"
+                }
+              ]
+            },
+            {
+              "id": "kontak",
+              "label": "Bagaimana teknisi dapat menghubungi Anda?",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "id": "nama_lengkap",
+                  "type": "text",
+                  "required": true,
+                  "visibility": "restricted_until_consent"
+                },
+                {
+                  "id": "whatsapp",
+                  "type": "phone",
+                  "required": true,
+                  "visibility": "restricted_until_consent"
+                }
+              ]
+            },
+            {
+              "id": "kondisi_bahaya",
+              "label": "Apakah ada kondisi yang berbahaya di sekitar pekerjaan?",
+              "type": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "tidak_ada",
+                  "label": "Tidak ada yang diketahui"
+                },
+                {
+                  "value": "struktur_miring",
+                  "label": "Pagar atau struktur terlihat miring"
+                },
+                {
+                  "value": "struktur_rawan_roboh",
+                  "label": "Ada risiko roboh"
+                },
+                {
+                  "value": "kabel_listrik",
+                  "label": "Ada kabel listrik di sekitar"
+                },
+                {
+                  "value": "area_sulit",
+                  "label": "Area kerja sulit atau berbahaya"
+                },
+                {
+                  "value": "lainnya",
+                  "label": "Kondisi lainnya"
+                },
+                {
+                  "value": "belum_tahu",
+                  "label": "Belum tahu"
+                }
+              ]
+            },
+            {
+              "id": "kondisi_bahaya_lainnya",
+              "label": "Jelaskan kondisi berbahaya tersebut",
+              "type": "textarea",
+              "required": true,
+              "show_if": {
+                "field": "kondisi_bahaya",
+                "operator": "equals",
+                "value": "lainnya"
+              }
+            },
+            {
+              "id": "foto_kondisi",
+              "label": "Foto kondisi pagar atau area pekerjaan",
+              "type": "image_upload",
+              "required": false,
+              "required_if": {
+                "field": "urgensi",
+                "operator": "equals",
+                "value": "darurat"
+              },
+              "max_files": 5,
+              "privacy_notice_required": true
+            },
+            {
+              "id": "jadwal",
+              "label": "Kapan Anda bisa menerima teknisi?",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "id": "tanggal_mulai",
+                  "type": "date",
+                  "required": true
+                },
+                {
+                  "id": "tanggal_selesai",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "waktu",
+                  "type": "single_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "pagi",
+                      "label": "Pagi"
+                    },
+                    {
+                      "value": "siang",
+                      "label": "Siang"
+                    },
+                    {
+                      "value": "sore",
+                      "label": "Sore"
+                    },
+                    {
+                      "value": "fleksibel",
+                      "label": "Fleksibel"
+                    }
+                  ]
+                },
+                {
+                  "id": "fleksibilitas",
+                  "type": "single_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "tanggal_pasti",
+                      "label": "Tanggal tersebut harus dipenuhi"
+                    },
+                    {
+                      "value": "bisa_dibicarakan",
+                      "label": "Bisa dibicarakan dengan teknisi"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "shared_measurements": {
+            "show_if": {
+              "field": "jenis_pekerjaan",
+              "operator": "in",
+              "value": [
+                "buat_baru",
+                "bongkar_ganti"
+              ]
+            },
+            "fields": [
+              {
+                "id": "panjang_meter",
+                "label": "Perkiraan panjang pagar",
+                "type": "number",
+                "unit": "meter",
+                "min": 0.1,
+                "required": false
+              },
+              {
+                "id": "tinggi_meter",
+                "label": "Perkiraan tinggi pagar",
+                "type": "number",
+                "unit": "meter",
+                "min": 0.1,
+                "required": false
+              },
+              {
+                "id": "belum_diukur",
+                "label": "Saya belum mengukur ukuran pagar",
+                "type": "boolean",
+                "default": false,
+                "required": true
+              }
+            ],
+            "validation": {
+              "rules": [
+                {
+                  "id": "ukuran_keduanya_terisi",
+                  "when": {
+                    "all": [
+                      {
+                        "field": "belum_diukur",
+                        "operator": "is_false"
+                      },
+                      {
+                        "field": "panjang_meter",
+                        "operator": "is_not_empty"
+                      },
+                      {
+                        "field": "tinggi_meter",
+                        "operator": "is_not_empty"
+                      }
+                    ]
+                  },
+                  "result": "valid"
+                },
+                {
+                  "id": "ukuran_belum_diukur",
+                  "when": {
+                    "all": [
+                      {
+                        "field": "belum_diukur",
+                        "operator": "is_true"
+                      }
+                    ]
+                  },
+                  "result": "valid_survey_required"
+                },
+                {
+                  "id": "ukuran_tidak_lengkap",
+                  "when": {
+                    "all": [
+                      {
+                        "field": "belum_diukur",
+                        "operator": "is_false"
+                      },
+                      {
+                        "any": [
+                          {
+                            "field": "panjang_meter",
+                            "operator": "is_empty"
+                          },
+                          {
+                            "field": "tinggi_meter",
+                            "operator": "is_empty"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "result": "invalid"
+                },
+                {
+                  "id": "ukuran_terisi_tapi_ditandai_belum_diukur",
+                  "when": {
+                    "all": [
+                      {
+                        "field": "belum_diukur",
+                        "operator": "is_true"
+                      },
+                      {
+                        "any": [
+                          {
+                            "field": "panjang_meter",
+                            "operator": "is_not_empty"
+                          },
+                          {
+                            "field": "tinggi_meter",
+                            "operator": "is_not_empty"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "result": "needs_clarification"
+                }
+              ]
+            }
+          },
+          "conditional_questions": [
+            {
+              "id": "buat_baru",
+              "show_if": {
+                "field": "jenis_pekerjaan",
+                "operator": "equals",
+                "value": "buat_baru"
+              },
+              "questions": [
+                {
+                  "id": "gaya_pagar",
+                  "label": "Model pagar seperti apa yang diinginkan?",
+                  "type": "single_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "minimalis",
+                      "label": "Minimalis"
+                    },
+                    {
+                      "value": "sederhana",
+                      "label": "Sederhana"
+                    },
+                    {
+                      "value": "dekoratif",
+                      "label": "Banyak ornamen atau dekorasi"
+                    },
+                    {
+                      "value": "belum_tahu",
+                      "label": "Belum tahu, ingin konsultasi"
+                    }
+                  ]
+                },
+                {
+                  "id": "jarak_besi",
+                  "label": "Bagaimana jarak antarbesi yang diinginkan?",
+                  "type": "single_select",
+                  "required": false,
+                  "options": [
+                    {
+                      "value": "rapat",
+                      "label": "Rapat"
+                    },
+                    {
+                      "value": "sedang",
+                      "label": "Sedang"
+                    },
+                    {
+                      "value": "renggang",
+                      "label": "Renggang"
+                    },
+                    {
+                      "value": "belum_tahu",
+                      "label": "Belum tahu"
+                    }
+                  ]
+                },
+                {
+                  "id": "jenis_bukaan",
+                  "label": "Apakah pagar membutuhkan pintu?",
+                  "type": "single_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "tanpa_pintu",
+                      "label": "Tidak membutuhkan pintu"
+                    },
+                    {
+                      "value": "pintu_ayun",
+                      "label": "Pintu ayun"
+                    },
+                    {
+                      "value": "pintu_geser",
+                      "label": "Pintu geser"
+                    },
+                    {
+                      "value": "belum_tahu",
+                      "label": "Belum tahu"
+                    }
+                  ]
+                },
+                {
+                  "id": "foto_referensi",
+                  "label": "Foto contoh model pagar yang diinginkan",
+                  "type": "image_upload",
+                  "required": false,
+                  "required_if": {
+                    "field": "gaya_pagar",
+                    "operator": "equals",
+                    "value": "dekoratif"
+                  },
+                  "max_files": 3,
+                  "privacy_notice_required": true
+                }
+              ]
+            },
+            {
+              "id": "perbaikan",
+              "show_if": {
+                "field": "jenis_pekerjaan",
+                "operator": "equals",
+                "value": "perbaikan"
+              },
+              "questions": [
+                {
+                  "id": "bagian_rusak",
+                  "label": "Bagian mana yang mengalami kerusakan?",
+                  "type": "multi_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "engsel",
+                      "label": "Engsel"
+                    },
+                    {
+                      "value": "rel",
+                      "label": "Rel atau roda"
+                    },
+                    {
+                      "value": "rangka",
+                      "label": "Rangka pagar"
+                    },
+                    {
+                      "value": "besi_patah",
+                      "label": "Besi patah"
+                    },
+                    {
+                      "value": "karat",
+                      "label": "Karat atau keropos"
+                    },
+                    {
+                      "value": "kunci",
+                      "label": "Kunci atau pengunci"
+                    },
+                    {
+                      "value": "lainnya",
+                      "label": "Bagian lainnya"
+                    },
+                    {
+                      "value": "belum_tahu",
+                      "label": "Belum tahu bagian yang rusak"
+                    }
+                  ]
+                },
+                {
+                  "id": "bagian_rusak_lainnya",
+                  "label": "Sebutkan bagian yang rusak",
+                  "type": "text",
+                  "required": true,
+                  "show_if": {
+                    "field": "bagian_rusak",
+                    "operator": "in",
+                    "value": [
+                      "lainnya"
+                    ]
+                  }
+                },
+                {
+                  "id": "jumlah_kerusakan",
+                  "label": "Berapa bagian yang rusak?",
+                  "type": "single_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "satu",
+                      "label": "Satu bagian"
+                    },
+                    {
+                      "value": "dua_tiga",
+                      "label": "Dua sampai tiga bagian"
+                    },
+                    {
+                      "value": "lebih_tiga",
+                      "label": "Lebih dari tiga bagian"
+                    },
+                    {
+                      "value": "belum_tahu",
+                      "label": "Belum tahu"
+                    }
+                  ]
+                },
+                {
+                  "id": "posisi_kerusakan",
+                  "label": "Di bagian mana kerusakannya?",
+                  "type": "text",
+                  "required": false,
+                  "placeholder": "Contoh: bagian bawah dekat roda"
+                },
+                {
+                  "id": "kondisi_fungsi",
+                  "label": "Apakah pagar masih bisa digunakan?",
+                  "type": "single_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "masih_normal",
+                      "label": "Masih bisa digunakan"
+                    },
+                    {
+                      "value": "sulit_digunakan",
+                      "label": "Bisa digunakan tetapi sulit"
+                    },
+                    {
+                      "value": "tidak_bisa",
+                      "label": "Tidak bisa digunakan"
+                    },
+                    {
+                      "value": "berbahaya",
+                      "label": "Tidak aman digunakan"
+                    }
+                  ]
+                },
+                {
+                  "id": "jumlah_engsel",
+                  "label": "Berapa engsel yang perlu diperbaiki atau diganti?",
+                  "type": "number",
+                  "min": 1,
+                  "required": false,
+                  "show_if": {
+                    "field": "bagian_rusak",
+                    "operator": "in",
+                    "value": [
+                      "engsel"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "modifikasi",
+              "show_if": {
+                "field": "jenis_pekerjaan",
+                "operator": "equals",
+                "value": "modifikasi"
+              },
+              "questions": [
+                {
+                  "id": "bagian_modifikasi",
+                  "label": "Bagian apa yang ingin diubah atau ditambahkan?",
+                  "type": "multi_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "tinggi",
+                      "label": "Menambah atau mengurangi tinggi"
+                    },
+                    {
+                      "value": "lebar",
+                      "label": "Mengubah lebar"
+                    },
+                    {
+                      "value": "pintu",
+                      "label": "Menambah atau mengubah pintu"
+                    },
+                    {
+                      "value": "ornamen",
+                      "label": "Menambah ornamen"
+                    },
+                    {
+                      "value": "pengunci",
+                      "label": "Mengubah pengunci"
+                    },
+                    {
+                      "value": "rangka",
+                      "label": "Mengubah rangka"
+                    },
+                    {
+                      "value": "lainnya",
+                      "label": "Bagian lainnya"
+                    },
+                    {
+                      "value": "belum_tahu",
+                      "label": "Belum tahu"
+                    }
+                  ]
+                },
+                {
+                  "id": "bagian_modifikasi_lainnya",
+                  "label": "Jelaskan bagian yang ingin diubah",
+                  "type": "textarea",
+                  "required": true,
+                  "show_if": {
+                    "field": "bagian_modifikasi",
+                    "operator": "in",
+                    "value": [
+                      "lainnya"
+                    ]
+                  }
+                },
+                {
+                  "id": "hasil_modifikasi",
+                  "label": "Seperti apa hasil yang diharapkan?",
+                  "type": "textarea",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "id": "bongkar_ganti",
+              "show_if": {
+                "field": "jenis_pekerjaan",
+                "operator": "equals",
+                "value": "bongkar_ganti"
+              },
+              "questions": [
+                {
+                  "id": "kondisi_pagar_lama",
+                  "label": "Bagaimana kondisi pagar lama?",
+                  "type": "single_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "masih_utuh",
+                      "label": "Masih utuh"
+                    },
+                    {
+                      "value": "rusak_sebagian",
+                      "label": "Rusak sebagian"
+                    },
+                    {
+                      "value": "keropos_parah",
+                      "label": "Keropos atau rusak parah"
+                    },
+                    {
+                      "value": "rawan_roboh",
+                      "label": "Rawan roboh"
+                    },
+                    {
+                      "value": "belum_tahu",
+                      "label": "Belum tahu"
+                    }
+                  ]
+                },
+                {
+                  "id": "penanganan_pagar_lama",
+                  "label": "Bagaimana pagar lama akan ditangani?",
+                  "type": "single_select",
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "bongkar_buang",
+                      "label": "Dibongkar dan dibuang"
+                    },
+                    {
+                      "value": "bongkar_tinggal",
+                      "label": "Dibongkar dan material ditinggalkan"
+                    },
+                    {
+                      "value": "sudah_dibongkar",
+                      "label": "Sudah dibongkar"
+                    },
+                    {
+                      "value": "belum_tahu",
+                      "label": "Belum tahu, perlu dibicarakan"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "logistics_questions": [
+            {
+              "id": "akses_lokasi",
+              "label": "Bagaimana akses menuju lokasi pekerjaan?",
+              "type": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "mudah",
+                  "label": "Mudah, kendaraan bisa mendekat"
+                },
+                {
+                  "value": "gang_sedang",
+                  "label": "Melalui gang sedang"
+                },
+                {
+                  "value": "gang_sempit",
+                  "label": "Melalui gang sempit"
+                },
+                {
+                  "value": "tangga",
+                  "label": "Harus melalui tangga"
+                },
+                {
+                  "value": "akses_terbatas",
+                  "label": "Akses sangat terbatas"
+                },
+                {
+                  "value": "belum_tahu",
+                  "label": "Belum tahu"
+                }
+              ]
+            },
+            {
+              "id": "sumber_listrik",
+              "label": "Apakah tersedia listrik di area pekerjaan?",
+              "type": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "listrik_pelanggan",
+                  "label": "Tersedia listrik dari lokasi"
+                },
+                {
+                  "value": "generator_teknisi",
+                  "label": "Teknisi perlu membawa generator"
+                },
+                {
+                  "value": "tidak_ada",
+                  "label": "Tidak tersedia listrik"
+                },
+                {
+                  "value": "belum_tahu",
+                  "label": "Belum tahu"
+                }
+              ]
+            },
+            {
+              "id": "hambatan_area",
+              "label": "Apakah ada hambatan di sekitar area kerja?",
+              "type": "multi_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "kendaraan",
+                  "label": "Ada kendaraan atau barang di sekitar"
+                },
+                {
+                  "value": "ruang_sempit",
+                  "label": "Ruang kerja sempit"
+                },
+                {
+                  "value": "atap_tertutup",
+                  "label": "Area tertutup atau beratap"
+                },
+                {
+                  "value": "penghuni",
+                  "label": "Ada penghuni atau aktivitas di sekitar"
+                },
+                {
+                  "value": "tidak_ada",
+                  "label": "Tidak ada hambatan yang diketahui"
+                },
+                {
+                  "value": "belum_tahu",
+                  "label": "Belum tahu"
+                }
+              ]
+            },
+            {
+              "id": "penyedia_material",
+              "label": "Siapa yang menyediakan material?",
+              "type": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "pelanggan",
+                  "label": "Saya menyediakan material"
+                },
+                {
+                  "value": "teknisi",
+                  "label": "Teknisi menyediakan material"
+                },
+                {
+                  "value": "diskusi",
+                  "label": "Dibicarakan setelah survei"
+                }
+              ]
+            },
+            {
+              "id": "material_diinginkan",
+              "label": "Material apa yang diinginkan?",
+              "type": "single_select",
+              "required": false,
+              "options": [
+                {
+                  "value": "besi_hollow",
+                  "label": "Besi hollow"
+                },
+                {
+                  "value": "besi_pipa",
+                  "label": "Besi pipa"
+                },
+                {
+                  "value": "besi_siku",
+                  "label": "Besi siku"
+                },
+                {
+                  "value": "besi_plat",
+                  "label": "Besi plat"
+                },
+                {
+                  "value": "kombinasi",
+                  "label": "Kombinasi beberapa material"
+                },
+                {
+                  "value": "belum_tahu",
+                  "label": "Belum tahu, minta rekomendasi"
+                }
+              ]
+            },
+            {
+              "id": "material_lainnya",
+              "label": "Sebutkan material yang diinginkan",
+              "type": "text",
+              "required": true,
+              "show_if": {
+                "field": "material_diinginkan",
+                "operator": "equals",
+                "value": "lainnya"
+              }
+            },
+            {
+              "id": "catatan_pelanggan",
+              "label": "Ada informasi tambahan?",
+              "type": "textarea",
+              "required": false
+            }
+          ],
+          "validation": {
+            "required_base_fields": [
+              "jenis_pekerjaan",
+              "urgensi",
+              "lokasi.provinsi",
+              "lokasi.kota_kabupaten",
+              "lokasi.alamat_lengkap",
+              "kontak.nama_lengkap",
+              "kontak.whatsapp",
+              "kondisi_bahaya",
+              "jadwal.tanggal_mulai",
+              "jadwal.waktu",
+              "jadwal.fleksibilitas"
+            ],
+            "emergency_rules": [
+              {
+                "id": "darurat_wajib_foto",
+                "when": {
+                  "field": "urgensi",
+                  "operator": "equals",
+                  "value": "darurat"
+                },
+                "require": [
+                  "foto_kondisi"
+                ]
+              },
+              {
+                "id": "darurat_tidak_boleh_mengabaikan_bahaya",
+                "when": {
+                  "field": "urgensi",
+                  "operator": "equals",
+                  "value": "darurat"
+                },
+                "require": [
+                  "kondisi_bahaya"
+                ]
+              }
+            ],
+            "survey_rules": [
+              {
+                "id": "ukuran_belum_diukur",
+                "when": {
+                  "all": [
+                    {
+                      "field": "jenis_pekerjaan",
+                      "operator": "in",
+                      "value": [
+                        "buat_baru",
+                        "bongkar_ganti"
+                      ]
+                    },
+                    {
+                      "field": "belum_diukur",
+                      "operator": "is_true"
+                    }
+                  ]
+                },
+                "set": {
+                  "perlu_survei": true
+                }
+              },
+              {
+                "id": "struktur_tidak_stabil",
+                "when": {
+                  "field": "kondisi_bahaya",
+                  "operator": "in",
+                  "value": [
+                    "struktur_miring",
+                    "struktur_rawan_roboh"
+                  ]
+                },
+                "set": {
+                  "perlu_survei": true
+                }
+              },
+              {
+                "id": "kerusakan_belum_diketahui",
+                "when": {
+                  "all": [
+                    {
+                      "field": "jenis_pekerjaan",
+                      "operator": "equals",
+                      "value": "perbaikan"
+                    },
+                    {
+                      "field": "jumlah_kerusakan",
+                      "operator": "equals",
+                      "value": "belum_tahu"
+                    }
+                  ]
+                },
+                "set": {
+                  "perlu_survei": true
+                }
+              }
+            ],
+            "date_rules": [
+              {
+                "id": "tanggal_selesai_tidak_boleh_sebelum_mulai",
+                "field": "jadwal.tanggal_selesai",
+                "operator": "date_greater_than_or_equal",
+                "compare_to": "jadwal.tanggal_mulai"
+              }
+            ]
+          },
+          "difficulty": {
+            "technical_complexity": {
+              "name": "tingkat_kesulitan",
+              "calculation": "weighted_score",
+              "score_range": {
+                "min": 0,
+                "max": 100
+              },
+              "factors": [
+                {
+                  "id": "jenis_pekerjaan",
+                  "weights": {
+                    "buat_baru": 20,
+                    "perbaikan": 10,
+                    "modifikasi": 20,
+                    "bongkar_ganti": 25
+                  }
+                },
+                {
+                  "id": "ukuran",
+                  "weights": {
+                    "kecil": 5,
+                    "sedang": 10,
+                    "besar": 20,
+                    "belum_diketahui": 10
+                  }
+                },
+                {
+                  "id": "kondisi",
+                  "weights": {
+                    "normal": 5,
+                    "rusak_sebagian": 10,
+                    "keropos_parah": 20,
+                    "struktur_tidak_stabil": 25,
+                    "belum_diketahui": 10
+                  }
+                },
+                {
+                  "id": "akses",
+                  "weights": {
+                    "mudah": 0,
+                    "gang_sedang": 5,
+                    "gang_sempit": 10,
+                    "tangga": 10,
+                    "akses_terbatas": 15,
+                    "belum_tahu": 5
+                  }
+                }
+              ],
+              "levels": [
+                {
+                  "value": "rendah",
+                  "min_score": 0,
+                  "max_score": 29
+                },
+                {
+                  "value": "sedang",
+                  "min_score": 30,
+                  "max_score": 59
+                },
+                {
+                  "value": "tinggi",
+                  "min_score": 60,
+                  "max_score": 100
+                }
+              ],
+              "note": "Bobot dan ambang batas ini merupakan nilai awal pilot. Kalibrasi berdasarkan data pekerjaan nyata sebelum digunakan sebagai ukuran teknis final."
+            },
+            "priority": {
+              "name": "prioritas_penanganan",
+              "source_field": "urgensi",
+              "mapping": {
+                "santai": "normal",
+                "secepatnya": "tinggi",
+                "darurat": "mendesak"
+              },
+              "note": "Prioritas bukan ukuran kesulitan teknis dan bukan jaminan waktu respons."
+            }
+          },
+          "data_status": {
+            "answered": "Pelanggan memberikan jawaban.",
+            "unknown": "Pelanggan tidak mengetahui jawabannya.",
+            "not_applicable": "Pertanyaan tidak relevan dengan jenis pekerjaan.",
+            "needs_clarification": "Jawaban perlu dikonfirmasi atau diperjelas.",
+            "not_asked": "Pertanyaan belum ditampilkan kepada pelanggan.",
+            "not_provided": "Pertanyaan ditampilkan tetapi belum dijawab."
+          },
+          "technician_output": {
+            "include": [
+              "jenis_pekerjaan",
+              "urgensi",
+              "prioritas_penanganan",
+              "tingkat_kesulitan",
+              "area_umum",
+              "ukuran",
+              "kondisi_pagar",
+              "bagian_rusak",
+              "model_pagar",
+              "material_diinginkan",
+              "akses_lokasi",
+              "sumber_listrik",
+              "hambatan_area",
+              "jadwal",
+              "foto_yang_diizinkan",
+              "perlu_survei"
+            ],
+            "field_format": {
+              "value": "Nilai jawaban atau null.",
+              "status": "Salah satu nilai dari data_status."
+            },
+            "must_distinguish_unknown_from_not_applicable": true,
+            "must_not_expose_restricted_contact_data_before_consent": true,
+            "decision_prompt": "Apakah Anda tertarik menghubungi pelanggan untuk membahas kebutuhan ini?",
+            "actions": [
+              "TERIMA_UNDANGAN",
+              "TOLAK_UNDANGAN"
+            ]
+          },
+          "workflow": {
+            "request_states": [
+              "draft",
+              "submitted",
+              "distributed",
+              "technician_interest_received",
+              "customer_selecting_technician",
+              "awaiting_contact_consent",
+              "contact_released",
+              "survey_discussion",
+              "scope_negotiation",
+              "work_agreement",
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "technician_actions": {
+              "TERIMA_UNDANGAN": {
+                "meaning": "Teknisi tertarik untuk menghubungi atau membahas kebutuhan pelanggan.",
+                "does_not_mean": [
+                  "Menyetujui harga",
+                  "Menyetujui seluruh lingkup pekerjaan",
+                  "Menjamin pekerjaan akan dilakukan",
+                  "Menyetujui jadwal final"
+                ],
+                "next_state": "technician_interest_received"
+              },
+              "TOLAK_UNDANGAN": {
+                "meaning": "Teknisi tidak ingin mengambil peluang ini.",
+                "next_state": "declined"
+              }
+            },
+            "customer_selection": {
+              "multiple_technicians_may_express_interest": true,
+              "customer_must_select_before_contact_release": true,
+              "contact_release_requires_customer_consent": true
+            },
+            "contact_consent": {
+              "initial_state": "belum_diminta",
+              "after_customer_selection": "menunggu_persetujuan",
+              "on_approval": "disetujui",
+              "on_rejection": "ditolak",
+              "on_expiry": "kedaluwarsa",
+              "on_withdrawal": "dicabut",
+              "both_parties_must_be_authorized": true,
+              "backend_must_check_state_before_disclosure": true
+            },
+            "survey": {
+              "may_be_requested": true,
+              "survey_is_not_a_work_agreement": true,
+              "survey_fee_must_be_discussed_directly": true
+            },
+            "work_agreement": {
+              "requires_direct_agreement_between_parties": true,
+              "must_confirm": [
+                "lingkup_pekerjaan",
+                "harga",
+                "material",
+                "durasi",
+                "jadwal",
+                "tanggung_jawab",
+                "biaya_tambahan"
+              ],
+              "jobsnotif_is_not_a_contracting_party": true
+            }
+          },
+          "acceptance_checklist": [
+            {
+              "id": "scope_confirmed",
+              "label": "Lingkup pekerjaan telah disepakati"
+            },
+            {
+              "id": "price_confirmed",
+              "label": "Harga telah disepakati"
+            },
+            {
+              "id": "material_confirmed",
+              "label": "Material dan penyediaannya telah disepakati"
+            },
+            {
+              "id": "schedule_confirmed",
+              "label": "Jadwal pengerjaan telah disepakati"
+            },
+            {
+              "id": "duration_confirmed",
+              "label": "Perkiraan durasi telah dibicarakan"
+            },
+            {
+              "id": "responsibilities_confirmed",
+              "label": "Tanggung jawab masing-masing pihak telah jelas"
+            },
+            {
+              "id": "extra_cost_confirmed",
+              "label": "Aturan pekerjaan tambahan dan biaya tambahan telah jelas"
+            }
+          ],
+          "estimate_policy": {
+            "automatic_final_price": false,
+            "automatic_price_generation": false,
+            "automatic_duration_guarantee": false,
+            "technician_must_review_scope": true,
+            "survey_may_be_needed": true,
+            "estimate_label": "Informasi awal, bukan penawaran harga final.",
+            "final_price_agreed_directly": true
+          },
+          "customer_output": {
+            "show_request_summary": true,
+            "show_missing_information": true,
+            "show_survey_recommendation": true,
+            "show_privacy_notice": true,
+            "show_next_step": "Menunggu teknisi yang tertarik. Jika ada teknisi yang dipilih, Anda akan diminta menyetujui pembagian informasi kontak."
+          },
+          "distribution": {
+            "channel": [
+              "telegram"
+            ],
+            "message_fields": [
+              "nama_layanan",
+              "jenis_pekerjaan",
+              "urgensi",
+              "area_umum",
+              "ukuran_jika_tersedia",
+              "status_survei",
+              "jadwal",
+              "akses_lokasi",
+              "informasi_bahaya"
+            ],
+            "hide_fields": [
+              "nama_lengkap",
+              "whatsapp",
+              "alamat_lengkap",
+              "koordinat_presisi"
+            ],
+            "actions": [
+              "TERIMA_UNDANGAN",
+              "TOLAK_UNDANGAN"
+            ],
+            "acceptance_is_not_contract": true
+          }
+        }
+      ]
+    }
+  ],
+  "engine_contract": {
+    "unknown_fields_must_not_be_guessed": true,
+    "conditional_questions_must_be_evaluated_before_rendering": true,
+    "hidden_questions_must_not_be_required": true,
+    "validation_must_run_on_backend": true,
+    "privacy_must_be_enforced_on_backend": true,
+    "technician_output_must_preserve_data_status": true,
+    "difficulty_score_must_not_be_presented_as_professional_assessment": true,
+    "no_final_price_without_direct_confirmation": true,
+    "no_work_guarantee": true,
+    "no_automatic_contract": true
+  }
+}

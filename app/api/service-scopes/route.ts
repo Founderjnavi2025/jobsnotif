@@ -3,7 +3,7 @@ import { createHash, randomBytes } from "crypto";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { validateServiceScope } from "@/lib/service-scope-engine";
 
-export const runtime = "nodejs";
+
 
 const COOKIE_NAME = "jobsnotif_scope_browser";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;

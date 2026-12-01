@@ -35,9 +35,9 @@ const doors = [
     number: "04",
     icon: "⌕",
     title: "Cari Jasa",
-    desc: "Sampaikan kebutuhanmu dan temukan penyedia jasa yang sesuai.",
-    action: "Cari penyedia jasa",
-    href: "/layanan#alur-pelanggan",
+    desc: "Buat Scope kebutuhan jasamu secara terstruktur. JobsNotif membantu menyampaikan informasi kepada penyedia jasa yang sesuai.",
+    action: "Buat Scope & Cari Jasa",
+    href: "/scope",
     color: "green",
   },
 ];

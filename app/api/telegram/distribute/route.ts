@@ -138,36 +138,44 @@ export async function GET(request: Request) {
     candidate_id: string;
     job_id: string;
     token: string;
+    hash_key: string;
   } | null = null;
 
   for (const job of (jobs ?? []) as Job[]) {
     for (const candidate of (candidates ?? []) as Candidate[]) {
       if (!matchesInterest(candidate, job)) continue;
 
-      const { data: existing } = await supabaseAdmin
-        .from("job_token_deliveries")
-        .select("id")
-        .eq("job_id", job.id)
-        .eq("candidate_id", candidate.id)
-        .maybeSingle();
+      const { data: assigned, error: assignError } =
+        await supabaseAdmin.rpc(
+          "create_job_token_delivery_with_hashkey",
+          {
+            p_job_id: job.id,
+            p_candidate_id: candidate.id,
+            p_token: job.token,
+          }
+        );
 
-      if (existing) continue;
-
-      const { data: created, error: insertError } = await supabaseAdmin
-        .from("job_token_deliveries")
-        .insert({
-          job_id: job.id,
-          candidate_id: candidate.id,
-          token: job.token,
-          status: "pending",
-        })
-        .select("id,candidate_id,job_id,token")
-        .maybeSingle();
-
-      if (!insertError && created) {
-        delivery = created;
-        break;
+      if (assignError) {
+        console.error("HashKey assignment failed:", assignError.message);
+        return NextResponse.json(
+          { error: "HashKey assignment failed" },
+          { status: 500 }
+        );
       }
+
+      const created = Array.isArray(assigned) ? assigned[0] : null;
+
+      if (!created) continue;
+
+      delivery = {
+        id: created.delivery_id,
+        candidate_id: candidate.id,
+        job_id: job.id,
+        token: job.token,
+        hash_key: created.hash_key,
+      };
+
+      break;
     }
 
     if (delivery) break;
@@ -205,7 +213,9 @@ export async function GET(request: Request) {
         chat_id: candidate.telegram_chat_id,
         text:
           `Halo ${candidate.full_name}! Ada lowongan yang sesuai minatmu.\n\n` +
-          `Lihat detail dan informasi lamaran di sini:\n${detailUrl}`,
+          `Link lowongan dan formulir lamaran:\n${detailUrl}\n\n` +
+          `HashKey lamaran kamu:\n${delivery.hash_key}\n\n` +
+          `Masukkan HashKey tersebut pada formulir, lengkapi data diri, lalu unggah CV dalam format PDF.`,
       }),
       signal: AbortSignal.timeout(10000),
     }

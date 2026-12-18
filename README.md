@@ -1,36 +1,148 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JobsNotif
 
-## Getting Started
+**Opportunities find their way to you.**
 
-First, run the development server:
+JobsNotif is a beta job notification platform designed to help job seekers discover relevant vacancies and submit their application documents.
+
+Instead of repeatedly searching for opportunities, applicants can register their job interests once and receive matching vacancy notifications through Telegram.
+
+## Project Overview
+
+JobsNotif connects job seekers and companies through a job discovery and application workflow.
+
+### For Job Seekers
+- Register and manage job-seeking interests.
+- Receive relevant job notifications through Telegram.
+- Browse available vacancies and view job details.
+- Submit job applications with a CV in PDF format.
+- Complete Telegram account activation.
+
+### For Companies
+- Access company-related pages.
+- Create and manage job listings.
+- View submitted applications and candidate information.
+- Access application documents through protected routes.
+
+## How It Works
+
+1. An applicant registers and provides their job interests.
+2. The system stores the applicant's registration information.
+3. The applicant activates their account through Telegram.
+4. The notification process matches available vacancies against applicant interests.
+5. Matching opportunities are delivered through Telegram.
+6. Applicants open a vacancy and submit their application and CV.
+7. Companies can review applications through their management interface.
+
+## Technology Stack
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Supabase
+- Telegram Bot API
+- PDF processing with pdf-parse
+
+## Project Structure
+
+```text
+app/
+  api/
+    applications/
+    candidates/
+    manager/
+    service-scopes/
+    telegram/
+  auto-find-jobs/
+  business-profile/
+  create-job/
+  detail/
+  jobs/
+  login/
+  manager/
+  register/
+  page.tsx
+
+data/
+  job_available.json
+  job_description_dataset.json
+  service_knowledge.json.
+
+lib/
+  supabase.ts
+  supabase-admin.ts
+  service-scope-engine.ts
+
+scripts/
+```
+
+## Local Development
+
+Requirements:
+- Node.js
+- npm
+- Supabase project
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Create a `.env.local` file and configure the required environment variables:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_WEBHOOK_SECRET=
+CRON_SECRET=
+```
+
+Never commit `.env.local` or expose service-role credentials.
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build the application:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Telegram Integration
 
-## Learn More
+Telegram is used for account activation and job notifications.
 
-To learn more about Next.js, take a look at the following resources:
+The webhook endpoint is:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+POST /api/telegram/webhook
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The webhook validates Telegram's secret token before processing incoming updates.
 
-## Deploy on Vercel
+The bot is designed for activation and notifications, not as a conversational chatbot.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Application Security
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project includes server-side Supabase access, protected management routes, Telegram webhook verification, and application submission validation.
+
+Application document uploads use PDF validation and a file-size limit.
+
+## Current Status
+
+**Beta — Active Development**
+
+JobsNotif is an independently developed project. Features and integrations are still being refined.
+
+Some administrative interface elements are demonstrative UI and should not be interpreted as live operational monitoring or financial reporting.
+
+---
+
+Built with Next.js, TypeScript, Supabase, and Telegram.
